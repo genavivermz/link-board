@@ -6,8 +6,5 @@
   "permissions": ["tabs", "storage"],
   "action": {
     "default_popup": "popup.html"
-  },
-  "chrome_url_overrides": {
-    "newtab": "board.html"
   }
 }
