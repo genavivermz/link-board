@@ -31,17 +31,35 @@ function renderGrid() {
   const grid = document.getElementById('grid');
   const filtered = activeBoard === 'All' ? allPins : allPins.filter(p => p.board === activeBoard);
 
-  grid.innerHTML = filtered.map(pin => `
-    <div class="card">
-      <div class="card-header">
-        ${pin.favicon ? `<img src="${pin.favicon}">` : ''}
-        <span class="board-tag">${pin.board}</span>
+  grid.innerHTML = filtered.map(pin => {
+    const hasHighlights = pin.highlights && pin.highlights.length > 0;
+    const highlightsHTML = hasHighlights ? `
+      <details>
+        <summary>Highlights (${pin.highlights.length})</summary>
+        <ul>
+          ${pin.highlights.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+      </details>
+    ` : '';
+
+    const deadlineHTML = pin.deadlines ? `
+      <div class="deadline-box">Due: ${pin.deadlines}</div>
+    ` : '';
+
+    return `
+      <div class="card">
+        <div class="card-header">
+          ${pin.favicon ? `<img src="${pin.favicon}">` : ''}
+          <span class="board-tag">${pin.board}</span>
+        </div>
+        <a href="${pin.url}" target="_blank">${pin.title}</a>
+        ${deadlineHTML}
+        ${highlightsHTML}
+        ${pin.notes ? `<p class="notes">${pin.notes}</p>` : ''}
+        <button class="delete-btn" data-id="${pin.id}">Remove</button>
       </div>
-      <a href="${pin.url}" target="_blank">${pin.title}</a>
-      ${pin.notes ? `<p class="notes">${pin.notes}</p>` : ''}
-      <button class="delete-btn" data-id="${pin.id}">Remove</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   document.querySelectorAll('.delete-btn').forEach(btn => {
     btn.addEventListener('click', async (e) => {
