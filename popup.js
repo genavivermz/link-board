@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', async () => {
-  // Auto-fill the title with the current tab's title
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   document.getElementById('title').value = tab.title;
 
@@ -17,6 +16,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const updatedPins = [newPin, ...data.pins];
     
     await chrome.storage.local.set({ pins: updatedPins });
-    window.close(); // Close popup after saving
+    window.close();
+  });
+
+  document.getElementById('openBoardBtn').addEventListener('click', () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL('board.html') });
   });
 });
