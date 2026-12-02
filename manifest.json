@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Link Board",
-  "version": "1.0",
-  "description": "Save, organize, and take notes on links in a visual grid.",
-  "permissions": ["tabs", "storage"],
+  "version": "1.1",
+  "description": "Save, organize, and take notes on links with highlights and deadlines.",
+  "permissions": ["tabs", "storage", "scripting"],
   "action": {
     "default_popup": "popup.html"
   }
