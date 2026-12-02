@@ -2,8 +2,9 @@
 <html>
 <head>
   <style>
-    body { width: 280px; font-family: system-ui, sans-serif; padding: 14px; background: #faf9f6; }
-    input, textarea, button { width: 100%; box-sizing: border-box; margin-bottom: 10px; padding: 8px; border: 1px solid #ddd; border-radius: 6px; }
+    body { width: 300px; font-family: system-ui, sans-serif; padding: 14px; background: #faf9f6; color: #1a1a1a; }
+    label { display: block; font-size: 11px; font-weight: 600; color: #57606a; margin-bottom: 4px; text-transform: uppercase; }
+    input, textarea, button { width: 100%; box-sizing: border-box; margin-bottom: 10px; padding: 8px; border: 1px solid #d0d7de; border-radius: 6px; font-family: inherit; font-size: 13px; }
     button { background: #111; color: #fff; font-weight: 600; cursor: pointer; border: none; }
     button:hover { background: #333; }
     #openBoardBtn { background: #fff; color: #111; border: 1px solid #ccc; margin-bottom: 0; }
@@ -11,9 +12,22 @@
   </style>
 </head>
 <body>
+  <label>Title</label>
   <input type="text" id="title" placeholder="Link Title">
-  <input type="text" id="board" placeholder="Board (e.g., Research, CS, Reading)">
-  <textarea id="notes" rows="3" placeholder="Write a quick note..."></textarea>
+
+  <label>Board (Select or Type New)</label>
+  <input list="boardList" id="board" placeholder="Choose or create board...">
+  <datalist id="boardList"></datalist>
+
+  <label>Detected Deadlines</label>
+  <input type="text" id="deadlines" placeholder="None found (or type manually)">
+
+  <label>Highlighted Snippets (One per line)</label>
+  <textarea id="highlights" rows="2" placeholder="Highlight text on page before opening popup..."></textarea>
+
+  <label>Notes</label>
+  <textarea id="notes" rows="2" placeholder="Write a quick note..."></textarea>
+
   <button id="saveBtn">Pin Link</button>
   <button id="openBoardBtn">Open My Board</button>
   <script src="popup.js"></script>
