@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Link Board",
+  "version": "1.0",
+  "description": "Save, organize, and take notes on links in a visual grid.",
+  "permissions": ["tabs", "storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "chrome_url_overrides": {
+    "newtab": "board.html"
+  }
+}
