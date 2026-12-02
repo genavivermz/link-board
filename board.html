@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Link Board</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f7fa; color: #1a1a1a; margin: 0; padding: 32px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid #d0d7de; background: #fff; cursor: pointer; }
+    .filter-btn.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+    
+    /* Pinterest Masonry Layout */
+    .masonry { column-count: 4; column-gap: 16px; }
+    @media (max-width: 1000px) { .masonry { column-count: 2; } }
+    
+    .card {
+      break-inside: avoid;
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #eaeef2;
+    }
+    .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .card-header img { width: 16px; height: 16px; border-radius: 4px; }
+    .board-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #57606a; font-weight: 600; }
+    .card a { display: block; font-weight: 600; font-size: 15px; color: #0969da; text-decoration: none; margin-bottom: 8px; }
+    .card a:hover { text-decoration: underline; }
+    .notes { font-size: 13px; color: #424a53; line-height: 1.5; white-space: pre-wrap; margin: 0 0 12px 0; }
+    .delete-btn { font-size: 11px; color: #cf222e; background: none; border: none; padding: 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Saved Links</h1>
+    <div class="filters" id="filterBar"></div>
+  </header>
+  <div class="masonry" id="grid"></div>
+  <script src="board.js"></script>
+</body>
+</html>
